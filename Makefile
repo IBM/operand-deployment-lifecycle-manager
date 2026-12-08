@@ -106,7 +106,7 @@ OPERATOR_IMAGE_NAME ?= odlm
 # Current Operator bundle image name
 BUNDLE_IMAGE_NAME ?= odlm-operator-bundle
 # Current Operator version
-OPERATOR_VERSION ?= 4.5.13
+OPERATOR_VERSION ?= 4.5.14
 
 # Kind cluster name
 KIND_CLUSTER_NAME ?= "odlm"
