@@ -233,6 +233,7 @@ func (r *Reconciler) getNamespaceScopeCRList(ctx context.Context) ([]*nssv1.Name
 // SetupWithManager adds namespacescope controller to the manager.
 func (r *Reconciler) SetupWithManager(mgr ctrl.Manager) error {
 	err := ctrl.NewControllerManagedBy(mgr).
+		Named("namespacescope").
 		For(&operatorv1alpha1.OperandRequest{}).
 		Complete(reconcile.Func(r.ReconcileOperandRequest))
 	if err != nil {
