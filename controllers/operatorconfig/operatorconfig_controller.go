@@ -179,6 +179,7 @@ func (r *Reconciler) requestsFromMapFunc(ctx context.Context, obj client.Object)
 // SetupWithManager sets up the controller with the Manager.
 func (r *Reconciler) SetupWithManager(mgr ctrl.Manager) error {
 	return ctrl.NewControllerManagedBy(mgr).
+		Named("operatorconfig").
 		For(&operatorv1alpha1.OperandRequest{}, builder.WithPredicates(predicate.Funcs{
 			CreateFunc: func(e event.CreateEvent) bool {
 				return true
