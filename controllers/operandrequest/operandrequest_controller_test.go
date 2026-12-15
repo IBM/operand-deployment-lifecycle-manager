@@ -22,12 +22,13 @@ import (
 	"encoding/hex"
 
 	"github.com/google/go-cmp/cmp"
-	jaegerv1 "github.com/jaegertracing/jaeger-operator/apis/v1"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	olmv1alpha1 "github.com/operator-framework/api/pkg/operators/v1alpha1"
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/errors"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
 
 	operatorv1alpha1 "github.com/IBM/operand-deployment-lifecycle-manager/v4/api/v1alpha1"
@@ -175,14 +176,16 @@ var _ = Describe("OperandRequest controller", func() {
 
 			By("Checking first CR of the jaeger operator")
 			Eventually(func() error {
-				jaegerCR := &jaegerv1.Jaeger{}
+				jaegerCR := &unstructured.Unstructured{}
+				jaegerCR.SetGroupVersionKind(schema.GroupVersionKind{Group: "jaegertracing.io", Version: "v1", Kind: "Jaeger"})
 				err := k8sClient.Get(context.TODO(), types.NamespacedName{Name: "my-jaeger", Namespace: namespaceName}, jaegerCR)
 				return err
 			}, testutil.Timeout, testutil.Interval).Should(Succeed())
 
 			By("Checking second CR of the jaeger operator")
 			Eventually(func() error {
-				jaegerCR := &jaegerv1.Jaeger{}
+				jaegerCR := &unstructured.Unstructured{}
+				jaegerCR.SetGroupVersionKind(schema.GroupVersionKind{Group: "jaegertracing.io", Version: "v1", Kind: "Jaeger"})
 				crInfo := sha256.Sum256([]byte("jaegertracing.io/v1" + "Jaeger" + "1"))
 				jaegerCRName := name1 + "-" + hex.EncodeToString(crInfo[:7])
 				err := k8sClient.Get(context.TODO(), types.NamespacedName{Name: jaegerCRName, Namespace: namespaceName}, jaegerCR)
@@ -194,7 +197,8 @@ var _ = Describe("OperandRequest controller", func() {
 
 			By("Checking CR of the jaeger operator has been deleted")
 			Eventually(func() bool {
-				jaegerCR := &jaegerv1.Jaeger{}
+				jaegerCR := &unstructured.Unstructured{}
+				jaegerCR.SetGroupVersionKind(schema.GroupVersionKind{Group: "jaegertracing.io", Version: "v1", Kind: "Jaeger"})
 				err := k8sClient.Get(context.TODO(), types.NamespacedName{Name: "my-jaeger", Namespace: namespaceName}, jaegerCR)
 				return err != nil && errors.IsNotFound(err)
 			}, testutil.Timeout, testutil.Interval).Should(BeTrue())
@@ -307,7 +311,8 @@ var _ = Describe("OperandRequest controller", func() {
 
 			By("Checking of the CR of the jaeger operator")
 			Eventually(func() error {
-				jaegerCR := &jaegerv1.Jaeger{}
+				jaegerCR := &unstructured.Unstructured{}
+				jaegerCR.SetGroupVersionKind(schema.GroupVersionKind{Group: "jaegertracing.io", Version: "v1", Kind: "Jaeger"})
 				err := k8sClient.Get(context.TODO(), types.NamespacedName{Name: "my-jaeger", Namespace: registryNamespaceName}, jaegerCR)
 				return err
 			}, testutil.Timeout, testutil.Interval).Should(Succeed())
@@ -340,7 +345,8 @@ var _ = Describe("OperandRequest controller", func() {
 				return k8sClient.Update(ctx, requestInstance1)
 			}, testutil.Timeout, testutil.Interval).Should(Succeed())
 			Eventually(func() error {
-				jaegerCR := &jaegerv1.Jaeger{}
+				jaegerCR := &unstructured.Unstructured{}
+				jaegerCR.SetGroupVersionKind(schema.GroupVersionKind{Group: "jaegertracing.io", Version: "v1", Kind: "Jaeger"})
 				err := k8sClient.Get(context.TODO(), types.NamespacedName{Name: "my-jaeger", Namespace: registryNamespaceName}, jaegerCR)
 				return err
 			}, testutil.Timeout, testutil.Interval).Should(Succeed())
@@ -360,7 +366,8 @@ var _ = Describe("OperandRequest controller", func() {
 				return k8sClient.Update(ctx, requestInstance2)
 			}, testutil.Timeout, testutil.Interval).Should(Succeed())
 			Eventually(func() bool {
-				jaegerCR := &jaegerv1.Jaeger{}
+				jaegerCR := &unstructured.Unstructured{}
+				jaegerCR.SetGroupVersionKind(schema.GroupVersionKind{Group: "jaegertracing.io", Version: "v1", Kind: "Jaeger"})
 				err := k8sClient.Get(context.TODO(), types.NamespacedName{Name: "my-jaeger", Namespace: registryNamespaceName}, jaegerCR)
 				return err != nil && errors.IsNotFound(err)
 			}, testutil.Timeout, testutil.Interval).Should(BeTrue())
