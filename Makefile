@@ -293,6 +293,8 @@ build-operator-image: config-docker prepare-buildx ## Build the operator image.
 		--build-arg TARGETOS=linux \
 		--build-arg TARGETARCH=$(LOCAL_ARCH) \
 		-t $(LOCAL_ARCH_IMAGE) \
+		--provenance=false \
+		--sbom=false \
 		--load \
 		-f Dockerfile .
 	@$(CONTAINER_TOOL) tag $(LOCAL_ARCH_IMAGE) $(RELEASE_IMAGE_ARCH)
