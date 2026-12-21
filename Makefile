@@ -106,7 +106,7 @@ OPERATOR_IMAGE_NAME ?= odlm
 # Current Operator bundle image name
 BUNDLE_IMAGE_NAME ?= odlm-operator-bundle
 # Current Operator version
-OPERATOR_VERSION ?= 4.5.14
+OPERATOR_VERSION ?= 4.5.15
 
 # Kind cluster name
 KIND_CLUSTER_NAME ?= "odlm"
@@ -293,6 +293,8 @@ build-operator-image: config-docker prepare-buildx ## Build the operator image.
 		--build-arg TARGETOS=linux \
 		--build-arg TARGETARCH=$(LOCAL_ARCH) \
 		-t $(LOCAL_ARCH_IMAGE) \
+		--provenance=false \
+		--sbom=false \
 		--load \
 		-f Dockerfile .
 	@$(CONTAINER_TOOL) tag $(LOCAL_ARCH_IMAGE) $(RELEASE_IMAGE_ARCH)

@@ -125,7 +125,7 @@ tasks:
           cd "$WORKSPACE/$(load_repo app-repo path)"
           export DOCKER_REGISTRY="$(get_env DOCKER_REGISTRY)"
           export DOCKER_USER="$(get_env DOCKER_USER)"
-          export DOCKER_PASS="$(get_env DOCKER_PASS)"
+          export DOCKER_PASS="$(get_secret DOCKER_PASS)"
           export GIT_COMMIT="$(get_env git-commit)"
           export BUILD_VERSION="${GIT_COMMIT:0:7}"
           export LOCAL_ARCH=amd64
@@ -161,7 +161,7 @@ tasks:
           cd "$WORKSPACE/$(load_repo app-repo path)"
           export DOCKER_REGISTRY="$(get_env DOCKER_REGISTRY)"
           export DOCKER_USER="$(get_env DOCKER_USER)"
-          export DOCKER_PASS="$(get_env DOCKER_PASS)"
+          export DOCKER_PASS="$(get_secret DOCKER_PASS)"
           export GIT_COMMIT="$(get_env git-commit)"
           export BUILD_VERSION="${GIT_COMMIT:0:7}"
           export LOCAL_ARCH=ppc64le
@@ -197,7 +197,7 @@ tasks:
           cd "$WORKSPACE/$(load_repo app-repo path)"
           export DOCKER_REGISTRY="$(get_env DOCKER_REGISTRY)"
           export DOCKER_USER="$(get_env DOCKER_USER)"
-          export DOCKER_PASS="$(get_env DOCKER_PASS)"
+          export DOCKER_PASS="$(get_secret DOCKER_PASS)"
           export GIT_COMMIT="$(get_env git-commit)"
           export BUILD_VERSION="${GIT_COMMIT:0:7}"
           export LOCAL_ARCH=s390x
@@ -240,7 +240,7 @@ tasks:
           cd "$WORKSPACE/$(load_repo app-repo path)"
           export DOCKER_REGISTRY="$(get_env DOCKER_REGISTRY)"
           export DOCKER_USER="$(get_env DOCKER_USER)"
-          export DOCKER_PASS="$(get_env DOCKER_PASS)"
+          export DOCKER_PASS="$(get_secret DOCKER_PASS)"
           export GIT_COMMIT="$(get_env git-commit)"
           export BUILD_VERSION="${GIT_COMMIT:0:7}"
           echo "Installing Go dependencies"
